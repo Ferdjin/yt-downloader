@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YT Downloader - Download YouTube Videos & Audio</title>
+  <meta name="description" content="Download YouTube videos and audio in high quality. Choose your preferred resolution or extract audio as MP3.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-effects">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="container">
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM10 16.5V7.5L16 12L10 16.5Z" fill="currentColor"/>
+        </svg>
+        <h1>YT Downloader</h1>
+      </div>
+      <p class="tagline">Download videos & audio from YouTube in any quality</p>
+    </header>
+
+    <section class="search-section">
+      <div class="input-wrapper">
+        <input 
+          type="text" 
+          id="url-input" 
+          class="url-input" 
+          placeholder="Paste YouTube URL here..."
+          autocomplete="off"
+        >
+        <button id="paste-btn" class="paste-btn" title="Paste from clipboard">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 2H14.82C14.4 0.84 13.3 0 12 0C10.7 0 9.6 0.84 9.18 2H5C3.9 2 3 2.9 3 4V20C3 21.1 3.9 22 5 22H19C20.1 22 21 21.1 21 20V4C21 2.9 20.1 2 19 2ZM12 2C12.55 2 13 2.45 13 3C13 3.55 12.55 4 12 4C11.45 4 11 3.55 11 3C11 2.45 11.45 2 12 2Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button id="analyze-btn" class="analyze-btn">
+          <span class="btn-text">Analyze</span>
+          <span class="btn-loader"></span>
+        </button>
+      </div>
+      <p id="error-message" class="error-message"></p>
+    </section>
+
+    <section id="video-info" class="video-info hidden">
+      <div class="video-card">
+        <div class="thumbnail-wrapper">
+          <img id="video-thumbnail" src="" alt="Video thumbnail" class="thumbnail">
+          <span id="video-duration" class="duration-badge"></span>
+        </div>
+        <div class="video-details">
+          <h2 id="video-title" class="video-title"></h2>
+          <div class="video-meta">
+            <span id="video-channel" class="channel"></span>
+            <span class="separator">•</span>
+            <span id="video-views" class="views"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="format-section">
+        <div class="format-tabs">
+          <button class="format-tab active" data-type="video">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 4L20 8H17L15 4H13L15 8H12L10 4H8L10 8H7L5 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V4H18Z" fill="currentColor"/>
+            </svg>
+            Video
+          </button>
+          <button class="format-tab" data-type="audio">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3V13.55C11.41 13.21 10.73 13 10 13C7.79 13 6 14.79 6 17C6 19.21 7.79 21 10 21C12.21 21 14 19.21 14 17V7H18V3H12Z" fill="currentColor"/>
+            </svg>
+            Audio
+          </button>
+        </div>
+
+        <div id="format-options" class="format-options">
+          <!-- Format cards will be inserted here -->
+        </div>
+      </div>
+    </section>
+
+    <div id="download-progress" class="download-progress hidden">
+      <div class="progress-content">
+        <div class="progress-spinner"></div>
+        <span class="progress-text">Preparing download...</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Made with ❤️ using yt-dlp</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
